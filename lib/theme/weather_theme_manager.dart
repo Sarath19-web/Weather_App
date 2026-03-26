@@ -3,10 +3,20 @@ import 'weather_theme.dart';
 
 class WeatherThemeManager {
   static WeatherTheme getThemeFromCode(int code, bool isDay) {
+    // 0 = Clear sky
     if (code == 0) {
       return isDay ? sunnyTheme : clearNightTheme;
     }
-    if ([1, 2, 3, 45, 48].contains(code)) {
+    // 1 = Mainly clear → treat as sunny
+    if (code == 1) {
+      return isDay ? sunnyTheme : clearNightTheme;
+    }
+    // 2 = Partly cloudy → gentle warm/cool blend
+    if (code == 2) {
+      return isDay ? partlyCloudyTheme : cloudyNightTheme;
+    }
+    // 3 = Overcast, 45/48 = Fog
+    if ([3, 45, 48].contains(code)) {
       return isDay ? cloudyTheme : cloudyNightTheme;
     }
     if ([51, 53, 55, 56, 57].contains(code)) {
@@ -23,6 +33,14 @@ class WeatherThemeManager {
     }
     return isDay ? sunnyTheme : clearNightTheme;
   }
+
+  static const partlyCloudyTheme = WeatherTheme(
+    condition: WeatherCondition.cloudy,
+    conditionName: 'Partly Cloudy',
+    backgroundGradients: [Color(0xFF64B5F6), Color(0xFF42A5F5), Color(0xFF1E88E5)],
+    mainIcon: Icons.wb_cloudy_rounded,
+    brightness: Brightness.light,
+  );
 
   static const sunnyTheme = WeatherTheme(
     condition: WeatherCondition.sunny,

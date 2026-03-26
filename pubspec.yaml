@@ -33,6 +33,9 @@ dependencies:
   latlong2: ^0.9.1
   fl_chart: ^0.68.0
   sensors_plus: ^7.0.0
+  screenshot: ^3.0.0
+  share_plus: ^12.0.1
+  flutter_secure_storage: ^9.2.2
 
 dev_dependencies:
   flutter_test:
